@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block title %}Due Fee List{% endblock %}
+
+{% block body %}
+{% include 'admin_header.html' %}
+
+<div class="container-fluid mt-4 px-3 px-md-4 px-lg-5">
+
+    <!-- Page Heading -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="fw-bold text-danger mb-0">
+            💸 Due Fee List
+        </h4>
+    </div>
+
+    {% if due_students and due_students|length > 0 %}
+
+    <div class="row g-4">
+
+        {% for data in due_students %}
+        {% set s = data.student %}
+
+        <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 col-12">
+            <div class="card shadow-lg border-0 h-100 rounded-4">
+                <div class="card-body text-center">
+
+                    <!-- Student Image -->
+                    <img src="{{ url_for('static', filename='uploads/' + (s.photo or 'default.png')) }}"
+                         class="border-danger mb-3"
+                         width="100"
+                         height="100"
+                         style="border-radius:8px; object-fit:cover; object-position: top center;">
+
+                    <!-- Name -->
+                    <h5 class="fw-bold mb-2">
+                        {{ s.student_name }}
+                    </h5>
+
+                    <!-- Unpaid Months -->
+                    <p class="small">
+                        <strong>Unpaid Months:</strong><br>
+                        {{ data.unpaid_months | join(', ') }}
+                    </p>
+
+                    <!-- Details -->
+                    <ul class="list-group list-group-flush text-start small">
+
+                        <li class="list-group-item">
+                            <strong>Shift:</strong> {{ data.shift }}
+                        </li>
+
+                        <li class="list-group-item">
+                            <strong>Seat:</strong> {{ data.seat }}
+                        </li>
+
+                        <li class="list-group-item">
+                            <strong>Hall:</strong> {{ data.hall }}
+                        </li>
+
+                        <li class="list-group-item text-danger fw-bold">
+                            Due Amount: ₹{{ data.due_amount }}.00
+                        </li>
+
+                        <li class="list-group-item text-muted">
+                            <strong>Last Paid:</strong>
+                            {{ data.last_paid }}
+                        </li>
+
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <!-- No Due -->
+    <div class="alert alert-success text-center shadow-sm mt-4">
+        🎉 No due fee students found
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

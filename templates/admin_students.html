@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block body %}
+
+{% include 'admin_header.html' %}
+
+<div class="container-fluid mt-4 px-3 px-md-4 px-lg-5">
+
+  <h3 class="mb-3 fw-bold">All Students User ID & Password</h3>
+ <div class="card shadow-sm">
+  <div class="card-body">
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle">
+
+      <thead class="table-dark text-center">
+        <tr>
+          <th>ID</th>
+          <th>Student</th>
+          <th>User ID</th>
+          <th>Password</th>
+          <th>Status</th>
+          <th>Account Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for s in students %}
+        <tr class="text-center">
+
+          <!-- ID -->
+          <td>{{ loop.index }}</td>
+
+          <!-- Student Name + Photo -->
+          <td class="text-start">
+            <div class="d-flex align-items-center gap-2">
+              {% if s.photo %}
+                <img src="{{ url_for('static', filename='uploads/' + s.photo) }}"
+                     width="45" height="45"
+                     style="object-fit:cover; border-radius:8px;object-position: top center">
+              {% else %}
+                <div style="width:45px;height:45px;
+                            background:#ddd;
+                            border-radius:8px;"></div>
+              {% endif %}
+              <strong>{{ s.student_name }}</strong>
+            </div>
+          </td>
+
+          <!-- User ID -->
+          <td>
+            {% if s.is_active and s.user_id %}
+              {{ s.user_id }}
+            {% else %}
+              <span class="text-danger">Not Assigned</span>
+            {% endif %}
+          </td>
+
+          <!-- Password -->
+          <td>
+            {% if s.is_active and s.password %}
+            <span class="text-muted">{{ s.password }}</span>
+            {% else %}
+            <span class="text-dange">Not Assigned</span>
+            {% endif %}
+          </td>
+
+
+          <!-- Status -->
+          <td>
+            {% if s.is_active %}
+              <span class="badge bg-success">Active</span>
+            {% else %}
+              <span class="badge bg-danger">Inactive</span>
+            {% endif %}
+          </td>
+
+          <!-- Actions -->
+          <td>
+            <div class="d-flex justify-content-center gap-2">
+              <button class="btn btn-sm btn-primary"
+              data-bs-toggle="modal"
+              data-bs-target="#activateModal{{ s.id }}"> Activate
+              </button>
+            
+            
+
+<!-- Activate Account Modal -->
+<div class="modal fade" id="activateModal{{ s.id }}" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <form method="post" action="/admin/create-login/{{ s.id }}">
+
+        <div class="modal-header">
+          <h5 class="modal-title">Activate Student Account</h5>
+          <button type="button" class="btn-close"
+                  data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+
+          <p class="mb-2">
+            Student: <strong>{{ s.student_name }}</strong>
+          </p>
+
+          <div class="mb-3">
+            <label class="form-label">User ID</label>
+            <input type="text"
+                   name="user_id"
+                   class="form-control"
+                   required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="text"
+                   name="password"
+                   class="form-control"
+                   required>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button type="button"
+                  class="btn btn-secondary"
+                  data-bs-dismiss="modal">
+            Cancel
+          </button>
+
+          <button type="submit"
+                  class="btn btn-success">
+            Confirm & Activate
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<button class="btn btn-sm btn-warning" data-bs-toggle="modal" data-bs-target="#deactivateModal{{ s.id }}">
+  Deactivate
+</button>
+
+<!-- Deactivate Modal -->
+<div class="modal fade" id="deactivateModal{{ s.id }}" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Confirm Deactivation</h5>
+        <button type="button" class="btn-close"
+                data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        Are you sure you want to deactivate
+        <strong>{{ s.student_name }}</strong>'s account?
+      </div>
+
+      <div class="modal-footer">
+        <button type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal">
+          Cancel
+        </button>
+
+        <a href="/admin-deactivate-student/{{ s.id }}"
+           class="btn btn-danger">
+          Yes, Deactivate
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+            </div>
+          </td>
+
+        </tr>
+        {% endfor %}
+      </tbody>
+
+    </table>
+  </div>
+  </div>
+  </div>
+
+</div>
+
+{% endblock %}

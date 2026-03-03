@@ -1,0 +1,194 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block body %}
+
+{% include 'admin_header.html' %}
+
+<div class="container-fluid mt-4 px-3 px-md-4 px-lg-5">
+  <h4 class="mb-3 fw-bold">All Students</h4>
+  <div class="card shadow-sm">
+  <div class="card-body">
+  <div class="table-responsive">
+    <table class="table table-bordered table-hover align-middle">
+
+      <thead class="table-dark text-center">
+        <tr>
+          <th>ID</th>
+          <th>Photo</th>
+          <th>Name</th>
+          <th>Mobile No.</th>
+          <th>Shift</th>
+          <th>Admission Date</th>
+          <th>Hall No</th>
+          <th>Seat No</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody>
+      {% for s in students %}
+        <tr class="text-center">
+          <td>{{ loop.index }}</td>
+
+          <td>
+            {% if s.photo %}
+              <img src="{{ url_for('static', filename='uploads/' + s.photo) }}"
+                   width="45" height="45"
+                   style="border-radius:8px;object-fit:cover; object-position: top center">
+            {% else %}
+              —
+            {% endif %}
+          </td>
+
+          <td>{{ s.student_name }}</td>
+          <td>{{s.s_number}}</td>
+          <td>{{ s.shift or '-' }}</td>
+          <td>{{ s.admission_date or '-' }}</td>
+          <td>{{ s.hall_no or "-" }}</td>
+          <td>{{ s.seat_no or "-" }}</td>
+
+          <td>
+            <button class="btn btn-sm btn-info"
+                    data-bs-toggle="modal"
+                    data-bs-target="#viewModal{{ s.id }}">
+              See All
+            </button>
+          </td>
+        </tr>
+      </div>
+      </div>
+        <!-- VIEW DETAILS MODAL -->
+        <div class="modal fade" id="viewModal{{ s.id }}" tabindex="-1">
+          <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+
+              <div class="modal-header">
+                <h5 class="modal-title">Student Details</h5>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+              </div>
+
+              <div class="modal-body">
+                <p><b>Name:</b> {{ s.student_name }}</p>
+      <p><b>Father:</b> {{ s.father_name }}</p>
+      <p><b>Mother:</b> {{ s.mother_name }}</p>
+      <p><b>Gender:</b> {{ s.gender }}</p>
+      <p><b>Student Mobile:</b> {{ s.s_number }}</p>
+      <p><b>Parent Mobile:</b> {{ s.p_number }}</p>
+      <p><b>Email:</b> {{ s.email }}</p>
+      <p><b>Address:</b> {{ s.address }}</p>
+      <p><b>Admission Date:</b> {{ s.admission_date }}</p>
+      <p><b>Shift:</b> {{ s.shift }}</p>
+                      <!-- <p><b>Shift:</b> {{ s.shift }}</p> -->
+                <p><b>Seat No:</b> {{ s.seat_no }}</p>
+                <p><b>Hall No:</b> {{ s.hall_no }}</p>
+              </div>
+
+              <div class="modal-footer">
+                <button class="btn btn-warning"
+                        data-bs-toggle="modal"
+                        data-bs-target="#editModal{{ s.id }}"
+                        data-bs-dismiss="modal"
+                        href="/admin/edit-student/{{ s.id }}">
+                  Edit
+                </button>
+
+                <a href="/admin-delete-student/{{ s.id }}"
+                   class="btn btn-danger"
+                   onclick="return confirm('Delete this student?')">
+                  Delete
+                </a>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- EDIT MODAL -->
+        <div class="modal fade" id="editModal{{ s.id }}" tabindex="-1">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+              <form method="post" action="/admin/update-student/{{ s.id }}">
+
+                <div class="modal-header">
+                  <h5 class="modal-title">Edit Student</h5>
+                  <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                  <input type="number"
+       class="form-control mb-2"
+       name="seat_no"
+       placeholder="Seat No"
+       min="1"
+       value="{{ s.seat_no or '' }}">
+
+
+                  <select class="form-control mb-2" name="hall_no" required>
+  <option value="">Select Hall</option>
+
+  <option value="Hall-1"
+    {% if s.hall_no == 'Hall-1' %}selected{% endif %}>
+    Hall 1
+  </option>
+
+  <option value="Hall-2"
+    {% if s.hall_no == 'Hall-2' %}selected{% endif %}>
+    Hall 2
+  </option>
+
+  <option value="Hall-3"
+    {% if s.hall_no == 'Hall-3' %}selected{% endif %}>
+    Hall 3
+  </option>
+</select>
+
+ <select name="shift" required class="form-control">
+  <option value="">Select Shift</option>
+
+  <option value="Morning"
+    {% if s.shift == "Morning" %}selected{% endif %}>
+    Morning
+  </option>
+
+  <option value="Afternoon"
+    {% if s.shift == "Afternoon" %}selected{% endif %}>
+    Afternoon
+  </option>
+
+  <option value="Evening"
+    {% if s.shift == "Evening" %}selected{% endif %}>
+    Evening
+  </option>
+
+  <option value="Full Day"
+    {% if s.shift == "Full Day" %}selected{% endif %}>
+    Full Day
+  </option>
+
+</select>
+
+
+                </div>
+
+                <div class="modal-footer">
+                  <button class="btn btn-secondary"
+                          data-bs-dismiss="modal">Cancel</button>
+                  <button class="btn btn-success">Save</button>
+                </div>
+
+              </form>
+
+            </div>
+          </div>
+        </div>
+
+      {% endfor %}
+      </tbody>
+
+    </table>
+  </div>
+</div>
+
+{% endblock %}

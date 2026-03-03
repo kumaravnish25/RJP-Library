@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+{% block title %}Payment Details{% endblock %}
+
+{% block body %}
+{% include 'admin_header.html' %}
+
+<div class="container-fluid mt-4 px-3 px-md-4 px-lg-5">
+
+    <!-- Header Section -->
+    <div class="row mb-3">
+        <div class="col-12 col-md-6 mb-2 mb-md-0">
+            <h4 class="fw-bold text-center text-md-start">
+                Payment Details
+            </h4>
+        </div>
+
+        <div class="col-12 col-md-6 text-center text-md-end">
+            <button class="btn btn-primary w-100 w-md-auto"
+                    data-bs-toggle="modal"
+                    data-bs-target="#addPaymentModal">
+                + Add Payment
+            </button>
+        </div>
+    </div>
+
+    <!-- Responsive Table -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle text-center">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Name</th>
+                            <th>Month</th>
+                            <th>Amount</th>
+                            <th>Mode</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    {% for pay in payments %}
+                        <tr>
+                            <td>{{ pay.student.student_name  }}</td>
+                            <td>{{ pay.paid_month }}</td>
+                            <td>₹ {{ pay.amount }}.00</td>
+                            <td>
+                                {% if pay.payment_mode == "Cash" %}
+                                    <span class="badge bg-success">Cash</span>
+                                {% else %}
+                                    <span class="badge bg-info text-dark">Online</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if pay.paid_date %}
+                                    {{ pay.paid_date.strftime('%d-%b-%Y') }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="text-muted">
+                                No payment records found.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+
+<!-- ================= Responsive Modal ================= -->
+<div class="modal fade" id="addPaymentModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">Add Payment</h5>
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <form method="POST" action="{{ url_for('add_payment') }}">
+
+                <div class="modal-body">
+                    <div class="row g-3">
+
+                        <div class="col-12 col-md-6">
+                            <label class="form-label">Student</label>
+                            <select name="student_id"
+                                    class="form-select"
+                                    required>
+                                <option value="">Select Student</option>
+                                {% for s in students %}
+                                    <option value="{{ s.id }}">
+                                        {{ s.student_name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <!-- <div class="col-12 col-md-6">
+                            <label class="form-label">Shift</label>
+                            <select name="shift"
+                                    class="form-select"
+                                    required>
+                                <option value="">Select Shift</option>
+                                <option value="Morning">Morning</option>
+                                <option value="Afternoon">Afternoon</option>
+                                <option value="Evening">Evening</option>
+                                <option value="Full Day">Full Day</option>
+                            </select>
+                        </div> -->
+
+                        <div class="col-12 col-md-6">
+                            <label class="form-label">Month</label>
+                            <input type="month"
+                                   name="month_fee"
+                                   class="form-control"
+                                   required>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label class="form-label">Total Amount</label>
+                            <input type="number"
+                                   name="total_amount"
+                                   class="form-control"
+                                   required>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label class="form-label">Payment Mode</label>
+                            <select name="payment_mode"
+                                    class="form-select"
+                                    required>
+                                <option value="">Select Mode</option>
+                                <option value="Online">Online</option>
+                                <option value="Cash">Cash</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label class="form-label">Paid Date</label>
+                            <input type="date"
+                                   name="paid_date"
+                                   class="form-control"
+                                   required>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit"
+                            class="btn btn-success w-100 w-md-auto">
+                        Save Payment
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

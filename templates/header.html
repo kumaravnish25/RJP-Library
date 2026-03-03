@@ -1,0 +1,28 @@
+<nav class="navbar navbar-expand-lg" style="background-color:#ffbe5c;">
+  <div class="container-fluid">
+
+    <a class="navbar-brand d-flex align-items-center" href="/">
+      <img src="{{ url_for('static', filename='Image/library Logo.jpg') }}" width="200" height="70" class="me-2" style="border-radius:10px; object-fit: cover">
+      <strong>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav">
+
+        <li class="nav-item">
+          <a class="nav-link" href="/student-register">Student Login / Registration</a>
+        </li>
+
+        <li class="nav-item ms-lg-3">
+          <a class="btn btn-dark" href="/admin-login">Admin Login</a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,31 @@
+<style>
+  .student-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 20px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+  }
+
+  .logout-btn{
+    background:#dc3545;
+    color:#fff;
+    padding:6px 14px;
+    border-radius:6px;
+    text-decoration:none;
+    font-size:14px;
+  }
+
+  .logout-btn:hover{
+    background:#b02a37;
+    color:#fff;
+  }
+</style>
+
+<div class="student-header" style="background-color:#ffbe5c;">
+  <!-- LOGO -->
+  <img src="{{ url_for('static', filename='Image/library logo.jpg') }}" alt="RJP Library" width="200" height="70" class="me-2" style="border-radius:10px; object-fit: cover">
+
+  <!-- LOGOUT -->
+  <a href="/student-logout" class="logout-btn">Logout</a>
+</div>

@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Student | Login{% endblock %}
+{% block body %}
+{% include 'header.html' %}
+
+<style>
+  .login-box{
+    max-width:400px;
+    margin:40px auto;
+    padding:25px;
+    background:#fff;
+    border-radius:12px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.15);
+  }
+</style>
+
+<div class="login-box">
+  <h4 class="text-center mb-3">Student Login</h4>
+
+  <form method="POST">
+    <input class="form-control mb-3"
+           name="user_id"
+           placeholder="User ID"
+           required>
+
+    <input type="password"
+           class="form-control mb-3"
+           name="password"
+           placeholder="Password"
+           required>
+
+    <div class="d-grid">
+      <button class="btn btn-warning">Login</button>
+    </div>
+  </form>
+
+  <!-- 🔹 REGISTRATION TEXT -->
+  <p class="text-center mt-3" style="font-size:14px;">
+    New student?
+    <a href="/student-register">Register here</a>
+  </p>
+</div>
+
+<!-- ❌ ERROR ALERT -->
+{% if error %}
+<script>
+  alert("User not found or Incorrect password");
+</script>
+{% endif %}
+
+{% endblock %}

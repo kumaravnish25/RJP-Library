@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% block title %}My Profile{% endblock %}
+{% block body %}
+{% include 'student_header.html' %}
+
+<style>
+  .profile-wrapper{
+    max-width:1100px;
+    margin:20px auto;
+    padding:30px;
+    background:#ffffff;
+    border-radius:16px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.15);
+    transition:0.3s ease;
+  }
+
+  .profile-wrapper:hover{
+    box-shadow:0 16px 40px rgba(0,0,0,0.20);
+  }
+
+  .section-title{
+    font-weight:600;
+    border-bottom:2px solid #f1f1f1;
+    padding-bottom:8px;
+    margin-bottom:20px;
+  }
+
+  .profile-img{
+    width:140px;
+    height:140px;
+    object-fit:cover;
+    object-position: top center;
+    border-radius:12px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.2);
+  }
+
+  .info p{
+    margin-bottom:8px;
+    font-size:15px;
+  }
+
+  .payment-box{
+    max-height:380px;
+    overflow-y:auto;
+  }
+
+  .table thead{
+    position:sticky;
+    top:0;
+  }
+</style>
+
+<div class="profile-wrapper">
+
+  <h4 class="mb-4 fw-bold">My Profile</h4>
+
+  <div class="row">
+
+    <!-- LEFT SIDE -->
+    <div class="col-md-6 border-end pe-4">
+
+      <div class="text-center mb-4">
+        {% if student.photo %}
+        <img src="{{ url_for('static', filename='uploads/' + student.photo) }}"
+             class="profile-img">
+        {% else %}
+        <p>No Photo</p>
+        {% endif %}
+      </div>
+
+      <div class="info">
+        <h6 class="section-title">Personal Details</h6>
+
+        <p><b>Name:</b> {{ student.student_name }}</p>
+        <p><b>Father:</b> {{ student.father_name }}</p>
+        <p><b>Mother:</b> {{ student.mother_name }}</p>
+        <p><b>Gender:</b> {{ student.gender }}</p>
+        <p><b>Student Mobile:</b> {{ student.s_number }}</p>
+        <p><b>Parent Mobile:</b> {{ student.p_number }}</p>
+        <p><b>Email:</b> {{ student.email }}</p>
+        <p><b>Address:</b> {{ student.address }}</p>
+        <p><b>Admission Date:</b> {{ student.admission_date.strftime('%d-%b-%Y') }}</p>
+        <p><b>Shift:</b> {{ student.shift }}</p>
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="col-md-6 ps-4">
+
+      <h6 class="section-title">💳 Payment History</h6>
+
+      {% if payments %}
+      <div class="payment-box">
+        <table class="table table-hover table-bordered align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>Month</th>
+              <th>Amount</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for pay in payments %}
+            <tr>
+              <td>{{ pay.paid_month }}</td>
+              <td class="fw-bold text-success">₹{{ pay.amount }}</td>
+              <td>
+                {% if pay.paid_date %}
+                  {{ pay.paid_date.strftime('%d-%b-%Y') }}
+                {% else %}
+                  -
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="alert alert-warning">
+        No payment history found.
+      </div>
+      {% endif %}
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

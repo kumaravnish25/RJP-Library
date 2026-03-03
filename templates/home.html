@@ -1,0 +1,421 @@
+{% extends 'base.html' %}
+{% block title %}Home | RJP Library{% endblock %}
+
+{% block body %}
+
+{% include 'header.html' %}
+
+
+<style>
+  .welcome-wrapper {
+    position: relative;
+  }
+
+  .welcome-section {
+    text-align: center !important;
+    padding: 10px 5px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12); /* 🔥 soft shadow */
+    background: #fff;
+  }
+
+  /* LEFT & RIGHT LINES */
+  .welcome-wrapper::before,
+  .welcome-wrapper::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 2px;
+    height: 100%;
+    background-color: #ffbe5c; /* same theme color */
+  }
+
+  .welcome-wrapper::before {
+    left: 0;
+  }
+
+  .welcome-wrapper::after {
+    right: 0;
+  }
+
+  .welcome-section h2 {
+    font-size: 50px !important;
+    font-weight: 850 !important;
+  }
+
+  .welcome-section p {
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    margin-bottom: 4px;
+  }
+
+  .welcome-section .owner {
+    font-weight: 650 !important;
+    margin-top: 4px;
+  }
+
+  /* Mobile fine-tuning */
+  @media (max-width: 576px) {
+    .welcome-section h2 {
+      font-size: 28px !important;
+    }
+  }
+  .welcome-section p {
+    font-size: 12px !important;
+  }
+</style>
+
+
+
+<div class="container-fluid">
+  <div class="welcome-wrapper">
+    <div class="welcome-section">
+      <h2>Welcome to RJP Library</h2>
+
+      <p>
+        A peaceful place created for focused study and growth.<br>
+        We believe consistency and a good environment can change your future.
+      </p>
+
+      <p class="owner">
+        Happy studying! — Dr. Balram Singh (Owner)
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Main Section -->
+
+<div class="container-fluid main-section">
+
+  <div class="row g-3">
+
+    <!-- LEFT: Fee Structure -->
+    <div class="col-lg-3 col-md-12">
+      <div class="fee-box">
+        <h5 class="section-title">Fee Structure</h5>
+
+        <ul class="fee-list">
+          <li>Morning Shift <br> Time : 06:00 AM to 11:00 AM <span>₹399 Only</span></li>
+          <li>Afternoon Shift <br> Time : 11:00 AM to 04:30 PM <span>₹499 only</span></li>
+          <li>Evening Shift <br> Time : 04:30 PM to 09:00 PM<span>₹399 Only</span></li>
+          <li>Full Day <br> Time : 06:00 AM to 09:00 PM <span>₹1199 Only</span></li>
+          <li>Morning & Afternoon Shift <span>₹899 Only</span></li>
+          <li>Afternoon & Evening Shift <span>₹899 Only</span></li>
+          <li>Morning & Evening Shift  <span>₹799 Only</span></li>
+        </ul>
+      </div>
+    </div>
+
+<!-- CENTER: Facilities -->
+<div class="col-lg-6 col-md-12">
+  <div class="facility-box">
+    <h5 class="section-title">Our Facilities</h5>
+
+      <div class="row g-3 text-center">
+
+        <div class="col-6 col-md-4">
+            <div class="facility-card">
+                <i class="fas fa-book-reader"></i><br>
+                Silent Study
+            </div>
+        </div>
+
+      <div class="col-6 col-md-4">
+        <div class="facility-card">
+          <i class="fas fa-snowflake"></i><br>
+          Fully AC
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4">
+        <div class="facility-card">
+          <i class="fas fa-video"></i><br>
+          CCTV Surveillance
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4">
+        <div class="facility-card">
+          <i class="fas fa-wifi"></i><br>
+          Free Wi-Fi
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4">
+        <div class="facility-card">
+          <i class="fas fa-water"></i><br>
+          RO Water
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4">
+        <div class="facility-card">
+          <i class="fas fa-newspaper"></i><br>
+          Newspaper
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4">
+        <div class="facility-card">
+          <i class="fas fa-book-open"></i><br>
+          Magazine
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4">
+        <div class="facility-card">
+          <i class="fas fa-plug"></i><br>
+          Charging Point
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4">
+        <div class="facility-card">
+          <i class="fas fa-book"></i><br>
+          Reference Books
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4">
+        <div class="facility-card">
+            <i class="fas fa-utensils"></i><br>
+            Lunch Point
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4">
+        <div class="facility-card">
+            <i class="fas fa-users"></i><br>
+            Group Discussion Room
+        </div>
+      </div>
+
+      <div class="col-6 col-md-4">
+        <div class="facility-card">
+            <i class="fas fa-clock"></i><br>
+            Open 24×7
+        </div>
+    </div>
+
+    </div>
+  </div>
+</div>
+
+ <!-- RIGHT: Notices -->
+    <div class="col-lg-3 col-md-12">
+      <div class="notice-box">
+        <h5 class="section-title">Important Notice</h5>
+
+        <ul class="notice-list">
+          <li>📢 Library closed on Sunday</li>
+          <li>📢 New books arriving soon</li>
+          <li>📢 Exam preparation tips available</li>
+          <li>📢 Maintain silence</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<footer class="footer-section">
+
+  <div class="container-fluid">
+    <div class="row text-center text-md-start align-items-center">
+
+      <!-- Left: Address -->
+      <div class="col-md-4 mb-3 mb-md-0">
+        <h6 class="footer-title">RJP Library</h6>
+        <p class="footer-text">
+          Hanuman Nagar, Rathor Tola,<br>
+          Opp. Raj Bhawan Marriage Hall, Near Garkha Dhala<br>
+          Chapra – 841301
+        </p>
+      </div>
+
+      <!-- Center: Social Media -->
+      <div class="col-md-4 mb-3 mb-md-0 text-center">
+        <h6 class="footer-title">Follow Us</h6>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Right: Contact -->
+      <div class="col-md-4 text-md-end text-center">
+        <h6 class="footer-title">Contact Us</h6>
+        <p class="footer-text">
+          📞 9431106798<br>
+          📞 8825336233<br>
+          📞 6202713717
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom line -->
+  <div class="footer-bottom text-center">
+    © 2026 RJP Library | Designed & Maintained by <strong>Kunal Avnish</strong>
+  </div>
+
+</footer>
+
+
+
+<style>
+  .main-section {
+    padding: 10px 15px;
+  }
+
+  .section-title {
+  background-color: #ffbe5c;
+  padding: 10px 12px;
+  font-weight: 600;
+  text-align: center;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+
+  /* Fee Structure */
+  .fee-box {
+    background: #fff;
+    padding: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    height: 100%;
+  }
+
+  .fee-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .fee-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px dashed #ccc;
+    font-weight: 500;
+  }
+
+  /* Facilities */
+  .facility-box {
+    background: #fff;
+    padding: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    height: 100%;
+  }
+
+  .facility-card i {
+  font-size: 22px;
+  color: #ff4f9a;
+  margin-bottom: 6px;
+}
+
+.facility-card {
+  background: #f8f9fa;
+  padding: 14px 6px;
+  border-radius: 8px;
+  font-weight: 500;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  height: 100%;
+}
+
+
+  /* Notices */
+  .notice-box {
+    background: #fff;
+    padding: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    height: 100%;
+  }
+
+  .notice-list {
+    padding-left: 15px;
+    margin: 0;
+  }
+
+  .notice-list li {
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  /* Mobile fine-tuning */
+  @media (max-width: 576px) {
+    .facility-card {
+      font-size: 14px;
+    }
+  }
+
+  .address-section {
+  width: 100%;
+  padding: 0 10px;
+  margin-top: 40px;
+  margin-bottom: 20px;
+}
+
+.address-img {
+  width: 100%;
+  max-height: 280px;      /* controls height */
+  object-fit: cover;     /* 🔥 best for quality */
+  border-radius: 10px;
+  box-shadow: 0 4px 30px rgba(0.15,0.2,0.2,0.15);
+  display: block;
+}
+
+
+.footer-section {
+  background-color: #f1f1f1;
+  margin-top: 20px;
+  padding-top: 20px;
+}
+
+.footer-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.footer-text {
+  font-size: 14px;
+  font-weight: 400;
+  margin: 0;
+}
+
+.social-icons a {
+  display: inline-block;
+  margin: 0 6px;
+  color: #333;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  color: #ff4f9a;
+}
+
+.footer-bottom {
+  background-color: #ddd;
+  padding: 8px;
+  font-size: 18px;
+  font-weight: 400;
+  margin-top: 15px;
+}
+
+@media(max-width: 576px){
+    .footer-bottom{
+        font-size: 10px;
+    }
+}
+
+</style>
+
+
+
+{% endblock %}

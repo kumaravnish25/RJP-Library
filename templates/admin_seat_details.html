@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}Seat Details{% endblock %}
+{% block body %}
+{% include 'admin_header.html' %}
+
+<div class="container mt-4">
+
+<div class="text-center mb-4">
+
+    <a href="{{ url_for('seat_details', shift='Morning') }}"
+       class="btn {% if selected_shift == 'Morning' %}btn-primary{% else %}btn-outline-primary{% endif %}">
+       Morning
+    </a>
+
+    <a href="{{ url_for('seat_details', shift='Afternoon') }}"
+       class="btn {% if selected_shift == 'Afternoon' %}btn-warning{% else %}btn-outline-warning{% endif %}">
+       Afternoon
+    </a>
+
+    <a href="{{ url_for('seat_details', shift='Evening') }}"
+       class="btn {% if selected_shift == 'Evening' %}btn-success{% else %}btn-outline-success{% endif %}">
+       Evening
+    </a>
+
+</div>
+
+<div class="container mt-4">
+
+{% for hall, total_seats in halls.items() %}
+
+<h4 class="mb-3">{{ hall }}</h4>
+
+<div class="row">
+
+{% for seat in range(1, total_seats + 1) %}
+
+    {% set student = seat_map.get((hall, seat)) %}
+
+    <div class="col-md-2 mb-3">
+        <div class="card text-center shadow-sm p-2 h-100">
+
+            {% if student %}
+
+                <img src="{{ url_for('static', filename='uploads/' + student.photo) }}"
+                     class="mx-auto mb-2"
+                     style="width:100%;height:150px;border-radius:2%;object-fit:cover; object-position: top center;">
+
+                <small class="fw-bold">{{ student.student_name }}</small>
+                <div class="text-muted">Seat {{ seat }}</div>
+
+            {% else %}
+
+                <div style="height:100px;display:flex;align-items:center;justify-content:center;">
+                    <div>
+                        <div class="fw-bold">Seat {{ seat }}</div>
+                        <span class="text-success">Available</span>
+                    </div>
+                </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+{% endfor %}
+
+</div>
+<hr class="my-4">
+
+{% endfor %}
+
+</div>
+
+{% endblock %}
